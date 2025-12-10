@@ -38,6 +38,16 @@
         ></a-asset-item>
         
         <a-asset-item
+          id="fitfPoster"
+          src="3dAssets/images/posters/fitfPoster.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="stPoster"
+          src="3dAssets/images/posters/stPoster.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
           id="monitor"
           src="3dAssets/models/monitor/monitor.gltf"
         ></a-asset-item>
@@ -87,11 +97,10 @@
 
       <a-entity
         id="floorMesh"
-        gltf-model="#roomMesh"
+        gltf-model="#room"
         scale="1 1 1"
         position="0 0 0"
-        nav-mesh
-        visible="false"
+        nav-mesh visible="false"
       ></a-entity>
 
       <a-entity
@@ -107,6 +116,22 @@
         gltf-model="#shelves"
         scale="1 1 1"
         position="0 0 0"
+        shadow="cast:true"
+      ></a-entity>
+
+      <a-entity
+        id="fitf"
+        gltf-model="#fitfPoster"
+        scale="1 1 1"
+        position="-2.02438 0.29864 -2.27067"
+        shadow="cast:true"
+      ></a-entity>
+
+      <a-entity
+        id="st"
+        gltf-model="#stPoster"
+        scale="1 1 1"
+        position="-2.024 0.34181 -2.1973"
         shadow="cast:true"
       ></a-entity>
 
