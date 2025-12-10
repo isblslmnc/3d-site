@@ -1,0 +1,299 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Space</title>
+
+
+    <script src="//aframe.io/releases/1.1.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+    <script src="//unpkg.com/aframe-environment-component@1.0.0/dist/aframe-environment-component.min.js"></script>
+  </head>
+
+  <body>
+  <a-scene>
+
+      <!----------------- FILES PRELOADING ------------------>
+      <a-assets>
+        <!-- 3D MODELS -->
+        <a-asset-item
+          id="room"
+          src="3dAssets/models/room/room.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="roomMesh"
+          src="3dAssets/models/roomMesh/floorMesh.gltf"
+        ></a-asset-item>
+  
+        <a-asset-item
+          id="table"
+          src="3dAssets/models/table/table.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="shelves"
+          src="3dAssets/models/shelf/shelf.gltf"
+        ></a-asset-item>
+        
+        <a-asset-item
+          id="monitor"
+          src="3dAssets/models/monitor/monitor.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="keyboard"
+          src="3dAssets/models/keyboard/keyboard.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="camera"
+          src="3dAssets/models/camera/camera.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="mouse"
+          src="3dAssets/models/mouse/mouse.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="headphones"
+          src="3dAssets/models/headphones/headphones.gltf"
+        ></a-asset-item>
+
+
+
+      <!-- IMAGES -->
+        <img id="keyboardPoster" src="3dAssets/images/posters/keyboardPoster.png" />
+        <img id="headphonesPoster" src="3dAssets/images/posters/headphonesPoster.png" />
+        <img id="cameraPoster" src="3dAssets/images/posters/cameraPoster.png" />
+        <img id="monitorPoster" src="3dAssets/images/posters/monitorPoster.png" />
+        <img id="mousePoster" src="3dAssets/images/posters/mousePoster.png" />
+
+      <!-- AUDIO -->
+        <audio id="flash" src="3dAssets/audio/camera.mp3"></audio>
+
+      </a-assets>
+      
+      <!----------------- SCENE ------------------>
+      <a-entity
+        id="fullRoom"
+        gltf-model="#room"
+        scale="1 1 1"
+        position="0 0 0"
+        shadow="receive:true"
+      ></a-entity>
+
+      <a-entity
+        id="floorMesh"
+        gltf-model="#roomMesh"
+        scale="1 1 1"
+        position="0 0 0"
+        nav-mesh
+        visible="false"
+      ></a-entity>
+
+      <a-entity
+        id="desk"
+        gltf-model="#table"
+        scale="1 1 1"
+        position="-2 0 -2"
+        shadow="cast:true"
+      ></a-entity>
+
+      <a-entity
+        id="shelf"
+        gltf-model="#shelves"
+        scale="1 1 1"
+        position="0 0 0"
+        shadow="cast:true"
+      ></a-entity>
+
+      <!-- MONITOR -->
+      <a-entity
+        id="computer"
+        gltf-model="#monitor"
+        scale="1 1 1"
+        position="0.006 0 0"
+        shadow="cast:true"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster4; position: -3.33322 1.7701 -0.59078"
+      ></a-entity>
+
+      <a-box id="poster4"
+        height="1"
+        width="1"
+        depth="0.01"
+        scale="1.18 1.44 1"
+        position="-3.33322 -1.7701 -0.59078"
+        geometry=""
+        material="shader:flat; src:#monitorPoster"
+        rotation="1.2 90 0"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster4; position: -3.33322 -1.7701 -0.59078"
+      ></a-box>
+
+      <!-- CAMERA -->
+      <a-entity
+        id="cam"
+        gltf-model="#camera"
+        scale="1 1 1"
+        position="-2.06 0.0033 -2.7"
+        shadow="cast:true"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster3; position: 0.05707 1.56745 -3.75714"
+      ></a-entity>
+
+      <a-box id="poster3"
+        height="1"
+        width="1"
+        depth="0.01"
+        scale="1.18 1.44 1"
+        position="0.05707 -1.56745 -3.75714"
+        rotation="1.2 -10 0"
+        geometry=""
+        material="shader:flat; src:#cameraPoster"
+        rotation="0.51 0"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster3; position: 0.05707 -1.56745 -3.75714"
+        animation__flash="property:light.intensity; from:3; to:0; dur:400; startEvents:click"
+        sound__flash="on:click; src:#flash; poolSize:1"
+      ></a-box>
+     
+      <!-- camera flash -->
+      <a-entity
+        id="flashLight"
+        light="type:point; color:#FFFFFF; intensity:0; distance:5; decay:2"
+        position="-2.06 0.0033 -2.7"
+      ></a-entity>
+
+      <!-- KEYBOARD -->
+      <a-entity
+        id="keys"
+        gltf-model="#keyboard"
+        scale="1 1 1"
+        position="-1.83786 0.00396 -2.04798"
+        shadow="cast:true"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster1; position: -3.27885 1.7 -1.16895"
+        ></a-entity>
+
+      <a-box id="poster1"
+        height="1"
+        width="1"
+        depth="0.01"
+        scale="1.18 1.44 1"
+        position="-3.27885 -1.7 -1.16895"
+        rotation="1.2 90 0"
+        geometry=""
+        material="shader:flat; src:#keyboardPoster"
+        rotation="0.51 0"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster1; position: -3.27885 -1.7 -1.16895"
+      ></a-box>
+
+    
+      <!-- MOUSE -->
+      <a-entity
+        id="mouse1"
+        gltf-model="#mouse"
+        scale="1 1 1"
+        position="-1.830 0.004 -2.065"
+        shadow="cast:true"
+        animation="property:position; dir:alternate; to:-1.970 0.004 -2.056; dur:1000; loop:true; startEvents:click"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster5; position: -3.27885 1.7 -1.16895"
+      ></a-entity>
+
+      
+      <a-box id="poster5"
+        height="1"
+        width="1"
+        depth="0.01"
+        scale="1.18 1.44 1"
+        position="-3.27885 -1.7 -1.16895"
+        rotation="1.2 80 0"
+        geometry=""
+        material="shader:flat; src:#mousePoster"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster5; position: -3.27885 -1.7 -1.16895"
+      ></a-box>
+
+
+      <!-- HEADPHONES -->
+      <a-entity
+        id="headset"
+        gltf-model="#headphones"
+        scale="1 1 1"
+        position="-2.06 0.0033 -2.7"
+        shadow="cast:true"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster2; position: -2.94343 2.40135 -3.46616"
+      ></a-entity>
+
+      <a-box id="poster2"
+        height="1"
+        width="1"
+        depth="0.01"
+        scale="1.18 1.44 1"
+        position="-2.94343 -2.40135 -3.46616"
+        rotation="1.2 55 0"
+        geometry=""
+        material="shader:flat; src:#headphonesPoster"
+        rotation="0.51 0"
+        event-set__mouseenter="_target:#ring; color:#00EAFB; scale: 1.5 1.5 1.5"
+        event-set__mouseleave="_target:#ring; color:#790000; scale: 1 1 1"
+        event-set__click="_target:#poster2; position: -2.94343 -2.40135 -3.46616"
+      ></a-box>
+
+
+
+
+
+
+
+<!----------------- LIGHTS ------------------>
+  <a-entity light="type:ambient; color:#FFFFFF; intensity:0.2"></a-entity>
+  <a-entity light="type:directional; color:#FFFFFF; intensity:0.5"
+    position="0 5 5"
+    target="#fullRoom"
+  ></a-entity>
+  <a-entity light="type:point; color:#FFFFFF; intensity:0.3; distance:10"
+    position="0 3 0"
+  ></a-entity>
+
+
+<!----------------- CAMERA RIG ------------------>     
+<a-entity id="rig"
+movement-controls="constrainToNavMesh:true">
+  <a-entity camera position="0 1.5 0" look-controls>
+    <a-cursor id="ring" color="#790000"></a-cursor>
+
+
+  </a-entity>
+
+
+
+</a-entity>
+
+
+ 
+
+
+
+
+
+
+    </a-scene>
+  </body>
+</html>
